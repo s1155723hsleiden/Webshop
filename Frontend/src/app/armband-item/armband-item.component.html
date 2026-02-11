@@ -1,0 +1,7 @@
+<div class="armband-card">
+  <img [src]="'assets/images/' + ArmbandItemModel.image" alt="Afbeelding van armband" />
+  <p>{{ ArmbandItemModel.name }}</p>
+  <a [routerLink]="['/armbanden', ArmbandItemModel.id]">
+    <button class="button">Details</button>
+  </a>
+</div>

@@ -1,0 +1,31 @@
+#container{
+  display: flex;
+  padding: 20px 30px;
+  margin-bottom: 20px;
+  background-color: #f5aed5;
+  color: #fff;
+  height: 60px;
+
+  #logo{
+    img{
+      max-width: 95%;
+      max-height: 95%;
+    }
+  }
+
+
+  #links{
+    flex-grow: 1;
+    display: flex;
+    gap: 20px;
+    justify-content: right;
+
+    .link{
+      cursor: pointer;
+      &:hover{
+        color:#E88DBB;
+      }
+    }
+  }
+}
+

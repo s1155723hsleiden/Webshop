@@ -1,0 +1,19 @@
+<div id="container">
+  <div id="logo">
+    <img src="/assets/images/Logo.png" alt="Logo">
+  </div>
+
+  <div id="links">
+    <div routerLink="/home" class="link">Home</div>
+    <div routerLink="/armbanden" class="link">Armbanden</div>
+    <div routerLink="/cart" class="link">Winkelwagen</div>
+    <div>|</div>
+    <div routerLink="login" class="link">
+      @if (this.loginService.isLoggedIn) {
+        {{ this.loginService.email }}
+      } @else {
+        Account
+      }
+    </div>
+  </div>
+</div>

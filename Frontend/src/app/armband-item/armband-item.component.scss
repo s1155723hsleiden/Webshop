@@ -1,0 +1,70 @@
+:host {
+  display: block;
+  flex: 0 0 250px; // Zorgt dat elk item 250px breed is
+  margin: 8px;
+}
+
+.armband-card {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.armband-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.armband-card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.armband-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.armband-card p {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+button {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button + button {
+  margin-top: 10px;
+}
+
+
+button:hover {
+  background: #218838;
+}
+
+.armband-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: flex-start; // of center / space-between
+  padding: 16px;
+}
+
+app-armband-item {
+  flex: 0 0 auto;
+}

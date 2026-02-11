@@ -1,0 +1,23 @@
+<div class="order-container">
+  <h2>Mijn bestellingen</h2>
+
+  @if (orders.length === 0) {
+    <div>
+      <p>Je hebt nog geen bestellingen geplaatst.</p>
+    </div>
+  }
+
+  @for (order of orders; track order) {
+    <div class="order-card">
+      <h3>Bestelling #{{ order.id }} – {{ order.orderDate | date: 'short' }}</h3>
+      <p>Totaal: {{ order.totalPrice | currency: 'EUR' }}</p>
+      <ul>
+        @for (item of order.items; track item) {
+          <li>
+            {{ item.quantity }}x {{ item.name }} – {{ item.price | currency: 'EUR' }}
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

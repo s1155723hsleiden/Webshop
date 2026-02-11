@@ -1,0 +1,18 @@
+<div class="filter-container">
+  <select [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
+    <option value="">Alle categorieën</option>
+    @for (category of categories; track category) {
+      <option [value]="category">{{ category }}</option>
+    }
+  </select>
+</div>
+
+@for (item of this.armbandService.armbands; track $index) {
+  <div class="armband-grid">
+    @for (product of item.armbands; track $index) {
+      @if (selectedCategory === '' || product.category === selectedCategory) {
+        <app-armband-item [ArmbandItemModel]="product" />
+      }
+    }
+  </div>
+}
