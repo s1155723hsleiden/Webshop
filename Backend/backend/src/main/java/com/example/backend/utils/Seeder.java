@@ -8,7 +8,6 @@ import com.example.backend.models.Category;
 import com.example.backend.models.CustomUser;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -24,7 +23,6 @@ public class Seeder {
     @EventListener
     public void seed(ContextRefreshedEvent event){
         this.seedArmbands();
-        this.seedUser();
     }
 
     private void seedArmbands(){
@@ -45,9 +43,12 @@ public class Seeder {
         Armband armband10 = new Armband("Zilver bangle", "Zilvere armband met een schubbe patroon", categoryZilver, "armband_image10.jpg", 19.99);
         Armband armband11 = new Armband("Gekleurde kralen", "Armband met verschillende kleuren en soorten kralen", categoryKralen, "armband_image11.jpg", 9.99);
         Armband armband12 = new Armband("Touwarmband met zoudwaterparel", "Touwarmband met roze en witte zoudwaterparel", categoryTouw, "armband_image12.jpg", 9.99);
-        Armband armband13 = new Armband("Touwarmband met bloemenprint", "Touwarmband met roze en paarse bloemenprint en een witte parel", categoryKralen, "armband_image13.jpg", 29.99);
+        Armband armband13 = new Armband("Touwarmband met bloemenprint", "Touwarmband met roze en paarse bloemenprint en een witte parel", categoryTouw, "armband_image13.jpg", 19.99);
         Armband armband14 = new Armband("Touwarmband rood", "Basic touwarmband in het rood", categoryTouw, "armband_image14.jpg", 8.99);
         Armband armband15 = new Armband("Touwarmband met schelpjes", "Touwarmband met witte schelpjes", categoryTouw, "armband_image15.jpg", 19.99);
+        Armband armband16 = new Armband("Multicolor kralen", "Armband met verschillende kleuren en soorten kralen", categoryKralen, "armband_image16.jpg", 11.99);
+        Armband armband17 = new Armband("Parel kralen", "Armband met zoetwaterparels wit", categoryKralen, "armband_image17.jpg", 14.99);
+
 
         this.armbandDAO.createArmband(armband1);
         this.armbandDAO.createArmband(armband2);
@@ -64,12 +65,7 @@ public class Seeder {
         this.armbandDAO.createArmband(armband13);
         this.armbandDAO.createArmband(armband14);
         this.armbandDAO.createArmband(armband15);
-    }
-
-    private void seedUser(){
-        CustomUser customUser = new CustomUser();
-        customUser.setEmail("test@mail.com");
-        customUser.setPassword(new BCryptPasswordEncoder().encode("Test123!"));
-        userRepository.save(customUser);
+        this.armbandDAO.createArmband(armband16);
+        this.armbandDAO.createArmband(armband17);
     }
 }
