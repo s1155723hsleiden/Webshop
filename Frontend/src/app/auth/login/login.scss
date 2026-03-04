@@ -1,0 +1,98 @@
+// Variabelen voor consistentie
+$primary-color: #3498db;
+$secondary-color: #2c3e50;
+$background-light: #f4f7f6;
+$white: #ffffff;
+$border-radius: 12px; // De ronde kaders
+$transition: all 0.3s ease;
+
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background-color: $background-light;
+  padding: 20px;
+
+  .auth-card {
+    background: $white;
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+    border-radius: $border-radius;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); // Zachte schaduw
+    border: 1px solid rgba(0,0,0,0.05);
+
+    h2 {
+      text-align: center;
+      color: $secondary-color;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        label {
+          font-size: 0.9rem;
+          font-weight: 500;
+          color: $secondary-color;
+        }
+
+        input {
+          padding: 12px 15px;
+          border: 1px solid #ddd;
+          border-radius: $border-radius; // Ronde inputvelden
+          font-size: 1rem;
+          transition: $transition;
+
+          &:focus {
+            outline: none;
+            border-color: $primary-color;
+            box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+          }
+        }
+      }
+
+      button[type="submit"] {
+        background-color: $primary-color;
+        color: $white;
+        padding: 12px;
+        border: none;
+        border-radius: $border-radius;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: $transition;
+        margin-top: 10px;
+
+        &:hover {
+          background-color: darken($primary-color, 10%);
+          transform: translateY(-1px);
+        }
+      }
+
+      .toggle-auth {
+        background: none;
+        border: none;
+        color: $primary-color;
+        font-size: 0.85rem;
+        cursor: pointer;
+        text-align: center;
+        margin-top: 10px;
+        text-decoration: underline;
+
+        &:hover {
+          color: $secondary-color;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<div class="auth-container">
+  <div class="auth-card register-card">
+    <h2>Account aanmaken</h2>
+
+    <form (ngSubmit)="register()">
+
+      <div class="form-group">
+        <label for="regemail">E-mailadres</label>
+        <input type="email" id="regemail" [(ngModel)]="registerData.email" name="email" required placeholder="example@mail.com"/>
+      </div>
+
+      <div class="form-group">
+        <label for="regpassword">Wachtwoord</label>
+        <input type="password" id="regpassword" [(ngModel)]="registerData.password" name="password" required placeholder="Minimaal 8 tekens"/>
+      </div>
+
+      <hr class="divider">
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="firstName">Voornaam</label>
+          <input type="text" id="firstName" [(ngModel)]="registerData.firstName" name="firstName"/>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Achternaam</label>
+          <input type="text" id="lastName" [(ngModel)]="registerData.lastName" name="lastName"/>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="zipCode">Postcode</label>
+          <input type="text" id="zipCode" [(ngModel)]="registerData.zipCode" name="zipCode" required placeholder="1234AB"/>
+        </div>
+
+        <div class="form-group">
+          <label for="housenumber">Huisnummer</label>
+          <input type="text" id="housenumber" [(ngModel)]="registerData.address" name="housenumber"/>
+        </div>
+
+        <button type="submit" class="submit-btn">Registreren</button>
+
+        <button type="button" class="toggle-auth" routerLink="/login">
+          Heb je al een account? Log hier in
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

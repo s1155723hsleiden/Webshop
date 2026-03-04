@@ -1,0 +1,22 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Inloggen</h2>
+    <form (ngSubmit)="login()">
+      <div class="form-group">
+        <label for="email">E-mailadres</label>
+        <input type="email" id="email" [(ngModel)]="loginData.email" name="email" required placeholder="example@mail.com"/>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Wachtwoord</label>
+        <input type="password" id="password" [(ngModel)]="loginData.password" name="password" required placeholder="Minimaal 8 tekens"/>
+      </div>
+
+      <button type="submit">Inloggen</button>
+
+      <button type="button" class="toggle-auth" routerLink="/register">
+        Nog geen account? Registreer hier
+      </button>
+    </form>
+  </div>
+</div>

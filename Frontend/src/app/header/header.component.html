@@ -1,18 +1,48 @@
 <div id="container">
-  <div id="logo">
+  <div id="logo" routerLink="/home">
     <img src="/assets/images/Logo.png" alt="Logo">
   </div>
 
   <div id="links">
-    <div routerLink="/home" class="link">Home</div>
-    <div routerLink="/armbanden" class="link">Armbanden</div>
-    <div routerLink="/cart" class="link">Winkelwagen</div>
-    <div>|</div>
-    <div routerLink="login" class="link">
-      @if (this.loginService.isLoggedIn) {
-        {{ this.loginService.email }}
-      } @else {
-        Account
+    <a routerLink="/home" class="link">Home</a>
+    <a routerLink="/armbanden" class="link">Armbanden</a>
+    <a routerLink="/cart" class="link">Winkelwagen</a>
+
+    <span class="divider">|</span>
+
+    <div class="dropdown" (mouseenter)="isDropdownOpen = true" (mouseleave)="isDropdownOpen = false">
+
+      <div class="link account-btn" [class.active]="isDropdownOpen">
+        <div class="avatar-circle">
+          <span class="icon">👤</span>
+        </div>
+        <span class="arrow">▼</span>
+      </div>
+
+      @if (isDropdownOpen) {
+        <div class="dropdown-menu">
+
+          @if (this.loginService.isLoggedIn) {
+            <a routerLink="/profile" class="dropdown-item">
+              <span class="icon">👤</span> Profielinstellingen
+            </a>
+            <a routerLink="/orders" class="dropdown-item">
+              <span class="icon"></span> Mijn Bestellingen
+            </a>
+            <hr>
+            <button (click)="logout()" class="dropdown-item logout">
+              <span class="icon"></span> Uitloggen
+            </button>
+          } @else {
+            <a routerLink="/login" class="dropdown-item">
+              <span class="icon"></span> Inloggen
+            </a>
+            <a routerLink="/register" class="dropdown-item">
+              <span class="icon"></span> Registreren
+            </a>
+          }
+
+        </div>
       }
     </div>
   </div>
