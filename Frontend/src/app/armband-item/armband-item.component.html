@@ -1,7 +1,25 @@
 <div class="armband-card">
-  <img [src]="'assets/images/' + ArmbandItemModel.image" alt="Afbeelding van armband" />
-  <p>{{ ArmbandItemModel.name }}</p>
-  <a [routerLink]="['/armbanden', ArmbandItemModel.id]">
-    <button class="button">Details</button>
-  </a>
+  <div class="image-container">
+    <img
+      [src]="'assets/images/' + ArmbandItemModel.image" [alt]="ArmbandItemModel.name"
+    />
+  </div>
+
+  <div class="product-info">
+    <h3 class="product-title">
+      {{ ArmbandItemModel.name }}
+    </h3>
+
+    <div class="footer">
+
+  <span class="price">
+    € {{ ArmbandItemModel.price }}
+  </span>
+
+      <button (click)="finishArmband()" class="buy-btn">
+      {{ buttonText }}
+    </button>
+
+  </div>
+</div>
 </div>

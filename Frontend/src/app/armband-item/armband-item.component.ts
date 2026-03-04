@@ -1,19 +1,48 @@
-
-import {ArmbandItemModel} from '../models/ArmbandItem.model';
-import { RouterModule } from '@angular/router';
-import {Component, Input} from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
+import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ArmbandService } from '../services/armband.service';
+import { ArmbandItemModel } from '../models/ArmbandItem.model';
+import { CartService } from '../services/cart.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-armband-item',
-  imports: [RouterModule],
+  standalone: true,
+  imports: [
+    RouterModule,
+    FormsModule
+  ],
   templateUrl: './armband-item.component.html',
   styleUrl: './armband-item.component.scss'
 })
-export class ArmbandItemComponent {
+export class ArmbandItemComponent implements OnInit {
+
+  @Input() public ArmbandItemModel!: ArmbandItemModel;
+
+  private cartService = inject(CartService);
+  private armbandService = inject(ArmbandService);
+  private route = inject(ActivatedRoute);
 
 
-  @Input()
-  public ArmbandItemModel: ArmbandItemModel = {id:0,description:"",name:"",price:0,image:"",category:""};
+  ngOnInit(): void {
+    if (!this.ArmbandItemModel || this.ArmbandItemModel.id === 0) {
+
+      const id = Number(this.route.snapshot.paramMap.get('id'));
+
+      if (id) {
+        const found = this.armbandService.findArmbandById(id);
+
+        if (found) {
+          this.ArmbandItemModel = found;
+        }
+      }
+    }
+  }
+  public buttonText: string = 'Kopen';
+
+  finishArmband(): void {
+    this.cartService.addToCart(this.ArmbandItemModel);
+
+    this.buttonText = 'Toegevoegd';
+  }
 }
-
-

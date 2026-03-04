@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import {environment} from '../environments/environment';
 import {HeaderComponent} from './header/header.component';
-import {ArmbandDetailComponent} from './armband-detail/armband-detail.component';
 
 @Component({
   selector: 'app-root',

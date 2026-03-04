@@ -1,18 +1,53 @@
-<div class="filter-container">
-  <select [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
-    <option value="">Alle categorieën</option>
-    @for (category of categories; track category) {
-      <option [value]="category">{{ category }}</option>
-    }
-  </select>
+<div class="page-container">
+  <aside class="filters-sidebar">
+    <h3>Filters</h3>
+
+    <div class="filter-group">
+      <h4>Zoeken</h4>
+      <input
+        type="text"
+        placeholder="Zoek op naam..."
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()"
+      />
+    </div>
+
+    <div class="filter-group">
+      <h4>Categorie</h4>
+      <select [(ngModel)]="selectedCategory" (ngModelChange)="applyFilters()">
+        <option value="">Alle Categorieën</option>
+        <option value="Goud">Goud</option>
+        <option value="Zilver">Zilver</option>
+        <option value="Kralen">Kralen</option>
+        <option value="Touw">Touw</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <h4>Maximale prijs (€ {{ maxPrice }})</h4>
+      <input
+        type="range"
+        min="0"
+        max="20"
+        step="1"
+        [(ngModel)]="maxPrice"
+        (input)="applyFilters()"
+      />
+      <div class="price-labels">
+        <span>€0</span>
+        <span>€20</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="armband-grid">
+      @for (product of filteredArmbands; track $index) {
+        <app-armband-item [ArmbandItemModel]="product" />
+      } @empty {
+        <p class="no-results">Geen armbanden gevonden voor deze filters.</p>
+      }
+    </div>
+  </main>
 </div>
 
-@for (item of this.armbandService.armbands; track $index) {
-  <div class="armband-grid">
-    @for (product of item.armbands; track $index) {
-      @if (selectedCategory === '' || product.category === selectedCategory) {
-        <app-armband-item [ArmbandItemModel]="product" />
-      }
-    }
-  </div>
-}
