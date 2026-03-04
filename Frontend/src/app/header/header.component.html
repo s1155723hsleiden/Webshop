@@ -6,7 +6,16 @@
   <div id="links">
     <a routerLink="/home" class="link">Home</a>
     <a routerLink="/armbanden" class="link">Armbanden</a>
-    <a routerLink="/cart" class="link">Winkelwagen</a>
+    <a routerLink="/cart" class="link cart-link">
+
+      <span class="cart-icon">🛒</span>
+      @if (cart.cartCount > 0) {
+        <span class="cart-badge">
+      {{ cart.cartCount }}
+    </span>
+      }
+
+    </a>
 
     <span class="divider">|</span>
 

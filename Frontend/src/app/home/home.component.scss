@@ -1,0 +1,134 @@
+.home-welcome {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 40px;
+
+  h1 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #7f8c8d;
+    font-size: 1.1rem;
+  }
+}
+
+/* De sectie die de kaart centreert op de pagina */
+.popular-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 60px 0;
+  padding: 0 20px;
+}
+
+/* De hoofdkaart met flexbox voor een stabiele 50/50 verdeling */
+.popular-card {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  /* Door de min-height iets te verlagen (bijv. naar 280px of 300px),
+     hoeft de foto minder ver in te zoomen om het vlak te vullen. */
+  min-height: 300px;
+}
+
+/* Linkerkant: De tekst informatie */
+.popular-info {
+  flex: 1; /* Neemt exact 50% van de breedte in */
+  padding: 40px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+
+  h2 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #3498db;
+    margin: 0 0 5px 0;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin: 0;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+}
+
+/* Rechterkant: De afbeelding */
+.popular-image {
+  flex: 1; /* Neemt de andere 50% in */
+  background-color: #f8f9fa;
+  position: relative;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    /* Cover vult het vak. Object-position zorgt dat het midden van de foto
+       altijd zichtbaar blijft zonder scheve verhoudingen. */
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+}
+
+/* Knoppen container */
+.card-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+/* De primaire Koop-knop */
+.buy-btn {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+
+  &:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* De secundaire 'Bekijk alle' knop */
+.hero-btn {
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  color: #7f8c8d;
+  padding: 14px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  text-decoration: none; /* Voor als het een routerLink is */
+  display: inline-block;
+
+  &:hover {
+    background: white;
+    border-color: #3498db;
+    color: #3498db;
+  }
+}

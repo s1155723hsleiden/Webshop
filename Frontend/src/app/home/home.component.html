@@ -1,1 +1,43 @@
-<h1>works</h1>
+<section class="Welcome">
+  <div class="home-welcome">
+  <h1>Welkom!</h1>
+  <p>Bekijk onze collectie en ontdek onze populairste armband.</p>
+  </div>
+</section>
+
+<section class="popular-section">
+
+  <div class="popular-card">
+
+    <!-- Links -->
+    <div class="popular-info">
+
+      <h2>Populair product</h2>
+
+      <h3>{{ popularProduct.name }}</h3>
+
+      <div class="card-actions">
+
+        <button (click)="finishArmband()" class="buy-btn">
+          {{ buttonText }}
+        </button>
+
+        <button [routerLink]="['/armbanden']" class="hero-btn">
+          Bekijk alle producten
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Rechts -->
+    <div class="popular-image">
+      <img
+        [src]="'assets/images/' + popularProduct.image"
+        [alt]="popularProduct.name"
+      />
+    </div>
+
+  </div>
+
+</section>

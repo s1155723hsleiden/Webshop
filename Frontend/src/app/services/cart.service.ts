@@ -27,11 +27,16 @@ export class CartService {
 
 
   public addToCart(product: ArmbandItemModel, amount = 1): void {
-    if (!this.isInCart(product.id)) {
-      this.cart.push({ amount: amount, product: product });
+    const existingItem = this.cart.find(x => x.product.id === product.id);
+
+    if (existingItem) {
+      existingItem.amount += amount;
     } else {
-      console.warn('Product "' + product.name + '" is already in cart');
+      this.cart.push({ amount, product });
     }
+
+    // Force Angular detectie vriendelijk update
+    this.cart = [...this.cart];
   }
 
   public isInCart(productId: number): boolean {
@@ -54,37 +59,7 @@ export class CartService {
     this.cart = newCart;
   }
 
-  public clearCart(): void {
-    this.cart = [];
-  }
-
-  public placeOrder(): Promise<boolean> {
-    let data: { id: number, amount: number }[] = [];
-    this.cart.forEach(x => {
-      data.push({
-        id: x.product.id,
-        amount: x.amount,
-      });
-    });
-    return new Promise<boolean>((resolve) => {
-      this.httpClient.post<{ email: string, token: string }>(environment.apiUrl + '/orders', data, {
-        headers: {
-          Authorization: this.accountService.token ?? '',
-        }
-      }).subscribe({
-        next: () => {
-          resolve(true);
-          this.clearCart();
-        },
-        error: () => {
-          resolve(false);
-        },
-      });
-    });
-
-  }
-
-  getCart() {
-    return this.cart;
+  get cartCount(): number {
+    return this.cart.reduce((sum, item) => sum + item.amount, 0);
   }
 }

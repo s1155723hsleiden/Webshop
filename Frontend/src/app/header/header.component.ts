@@ -1,7 +1,9 @@
 import { Component } from '@angular/core';
 import { LoginService } from '../services/login.service';
 import { Router, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common'; // Soms nodig voor bepaalde directives
+import { CommonModule } from '@angular/common';
+import {CartService} from '../services/cart.service';
+
 
 @Component({
   selector: 'app-header',
@@ -13,15 +15,10 @@ import { CommonModule } from '@angular/common'; // Soms nodig voor bepaalde dire
 export class HeaderComponent {
   isDropdownOpen = false;
 
-  constructor(protected loginService: LoginService, private router: Router) {}
-
-  openDropdown() {
-    this.isDropdownOpen = true;
-  }
-
-  closeDropdown() {
-    this.isDropdownOpen = false;
-  }
+  constructor(
+    protected loginService: LoginService,
+    private router: Router,
+    protected cart: CartService){}
 
   logout() {
     this.loginService.logout();
