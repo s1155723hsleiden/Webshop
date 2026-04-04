@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Register } from '../../models/login';
 import { Token } from '../../models/token';
 import { LoginService } from '../../services/login.service';
+import {environment} from '../../../environments/environment';
 
 @Component({
   selector: 'app-register',
@@ -32,11 +33,9 @@ export class RegisterComponent {
   ) { }
 
   register() {
-    this.httpClient.post<Token>('http://localhost:8080/api/auth/register', this.registerData).subscribe({
+    this.httpClient.post<Token>(`${environment.apiUrl}/auth/register`, this.registerData).subscribe({
       next: () => {
-
         console.log('Registratie succesvol');
-
         this.router.navigate(['/login']);
       },
       error: (err) => {

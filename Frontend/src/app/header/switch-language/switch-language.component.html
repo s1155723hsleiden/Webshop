@@ -1,0 +1,13 @@
+<div class="switcher-container">
+  @if (currentLang === 'nl') {
+    <button (click)="switchLanguage('en')" class="lang-btn">
+      <img src="/assets/images/en.png" [alt]="'flagEnglish' | translate" />
+      <span class="lang-label">EN</span>
+    </button>
+  } @else {
+    <button (click)="switchLanguage('nl')" class="lang-btn">
+      <img src="/assets/images/nl.png" [alt]="'flagDutch' | translate" />
+      <span class="lang-label">NL</span>
+    </button>
+  }
+</div>

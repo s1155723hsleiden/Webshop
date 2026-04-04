@@ -6,6 +6,7 @@ import { RegisterComponent} from './auth/register/register';
 import {PayCheckoutComponent} from './pay-checkout/pay-checkout.component';
 import {OrderListComponent} from './order-list/order-list.component';
 import {HomeComponent} from './home/home.component';
+import {ProfileComponent} from './profile/profile';
 
 
 export const routes: Routes = [
@@ -17,4 +18,5 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent },
   { path: 'checkout', component: PayCheckoutComponent },
   { path: 'orders', component: OrderListComponent },
+  { path: 'profile', component: ProfileComponent },
 ];

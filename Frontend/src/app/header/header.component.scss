@@ -1,4 +1,4 @@
-// Variabelen
+// Variabelen (kun je eventueel in een apart _variables.scss bestand zetten)
 $primary: #3498db;
 $dark: #2c3e50;
 $light-bg: #f8f9fa;
@@ -19,17 +19,26 @@ $shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   box-shadow: 0 2px 15px rgba(0, 0, 0, 0.02);
 
-  #logo img {
-    height: 42px;
-    width: auto;
-    transition: transform 0.3s ease;
-    &:hover { transform: scale(1.02); }
+  #logo {
+    cursor: pointer;
+    img {
+      height: 42px;
+      width: auto;
+      transition: transform 0.3s ease;
+      &:hover { transform: scale(1.02); }
+    }
   }
 
   #links {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 20px; // Ruimte tussen alle items in de header
+
+    // Styling voor de losse SwitchLanguageComponent binnen de header
+    app-switch-language {
+      display: flex;
+      align-items: center;
+    }
 
     .link {
       text-decoration: none;
@@ -38,44 +47,78 @@ $shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
       font-size: 0.95rem;
       transition: all 0.2s ease;
 
-      &:hover { color: $primary; }
+      &:hover {
+        color: $primary;
+      }
     }
 
     .divider {
       color: #e0e0e0;
       font-weight: 300;
+      user-select: none;
     }
   }
 
-  /* Dropdown Styling */
+  /* Cart Link Styling */
+  .cart-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .cart-icon {
+      font-size: 1.2rem;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #e74c3c;
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid $white;
+    }
+  }
+
+  /* Account Dropdown Styling */
   .dropdown {
     position: relative;
-    padding: 10px 0; // Vergroot het hover-oppervlak
 
     .account-btn {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 18px;
+      padding: 8px 15px;
       background: $light-bg;
-      border-radius: 30px; // Extra rond voor de pil-vorm
-      border: 1px solid transparent;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
 
       &:hover, &.active {
-        background: $white;
-        border-color: rgba($primary, 0.3);
+        background: darken($light-bg, 2%);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
       }
 
-      .email-text {
-        font-weight: 600;
-        font-size: 0.9rem;
-        color: $dark;
+      .avatar-circle {
+        background: $white;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
       }
 
       .arrow {
-        font-size: 0.65rem;
+        font-size: 0.6rem;
         color: #adb5bd;
         transition: transform 0.3s ease;
       }
@@ -86,17 +129,17 @@ $shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
       position: absolute;
       top: 100%;
       right: 0;
-      width: 230px;
+      width: 220px;
       background-color: $white;
-      border-radius: $radius; // Mooie ronde hoeken
+      border-radius: $radius;
       box-shadow: $shadow;
       border: 1px solid rgba(0, 0, 0, 0.04);
       padding: 10px 0;
-      margin-top: 5px; // Visuele gap
+      margin-top: 12px;
       overflow: hidden;
       animation: slideIn 0.25s ease-out;
 
-      // De "Brug" zodat het menu niet verdwijnt bij hover over de gap
+      // De onzichtbare brug voor hover-stabiliteit
       &::before {
         content: '';
         position: absolute;
@@ -104,7 +147,6 @@ $shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
         left: 0;
         right: 0;
         height: 15px;
-        background: transparent;
       }
 
       hr {
@@ -119,16 +161,13 @@ $shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
         text-decoration: none;
         font-size: 0.9rem;
         font-weight: 500;
-        display: flex;
-        align-items: center;
-        gap: 12px;
+        display: block;
         width: 100%;
         border: none;
         background: none;
+        text-align: left;
         cursor: pointer;
-        transition: background 0.2s;
-
-        .icon { font-size: 1.1rem; }
+        transition: background 0.2s, color 0.2s;
 
         &:hover {
           background-color: #f8faff;
@@ -139,7 +178,6 @@ $shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
           color: #e74c3c;
           &:hover {
             background-color: #fff5f5;
-            color: darken(#e74c3c, 10%);
           }
         }
       }
@@ -147,35 +185,8 @@ $shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
   }
 }
 
+// Animaties
 @keyframes slideIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-.cart-link {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.cart-badge {
-  position: absolute;
-  top: -6px;
-  right: -8px;
-
-  background: #e74c3c;
-  color: white;
-
-  font-size: 11px;
-  font-weight: bold;
-
-  width: 18px;
-  height: 18px;
-
-  border-radius: 50%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }

@@ -19,7 +19,7 @@
 
     <span class="divider">|</span>
 
-    <div class="dropdown" (mouseenter)="isDropdownOpen = true" (mouseleave)="isDropdownOpen = false">
+    <div class="dropdown" (mouseenter)="openDropdown()" (mouseleave)="closeDropdown()">
 
       <div class="link account-btn" [class.active]="isDropdownOpen">
         <div class="avatar-circle">
@@ -32,8 +32,8 @@
         <div class="dropdown-menu">
 
           @if (this.loginService.isLoggedIn) {
-            <a routerLink="/profile" class="dropdown-item">
-              <span class="icon">👤</span> Profielinstellingen
+            <a [routerLink]="['/profile']" class="dropdown-item">
+              <span class="icon"></span> Mijn account
             </a>
             <a routerLink="/orders" class="dropdown-item">
               <span class="icon"></span> Mijn Bestellingen

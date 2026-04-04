@@ -2,17 +2,16 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ArmbandCategoriesModel, ArmbandItemModel } from '../models/ArmbandItem.model';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
-
 export class ArmbandService {
   private selectedArmband: any;
+  public armbands: ArmbandCategoriesModel[] = [];
 
   constructor(private http: HttpClient) {}
-
-  public armbands: ArmbandCategoriesModel[] = [];
 
   // Update armbanden uit de API
   updateArmbabands() {
@@ -36,6 +35,6 @@ export class ArmbandService {
   }
 
   getArmbandsByCategory(category: string): Observable<ArmbandItemModel[]> {
-    return this.http.get<ArmbandItemModel[]>(`http://localhost:8080/api/category/${category}`);
+    return this.http.get<ArmbandItemModel[]>(`${environment.apiUrl}/category/${category}`);
   }
 }

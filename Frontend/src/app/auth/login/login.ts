@@ -26,14 +26,17 @@ export class LoginComponent {
   ) { }
 
   login() {
+    // We gebruiken hier de volledige URL met /api/auth/login
     this.httpClient.post<Token>('http://localhost:8080/api/auth/login', this.loginData).subscribe({
       next: data => {
-        this.loginService.email = data.email;
-        this.loginService.token = data.token;
+        this.loginService.setToken(data.token);
+        this.loginService.setEmail(data.email);
+
         console.log('Ingelogd succesvol');
-        this.router.navigate(['/armbanden']); // Stuur door na inloggen
+        this.router.navigate(['/armbanden']);
       },
-      error: () => {
+      error: (err) => {
+        console.error('Login fout:', err);
         alert('Foutieve email of wachtwoord');
       }
     });
