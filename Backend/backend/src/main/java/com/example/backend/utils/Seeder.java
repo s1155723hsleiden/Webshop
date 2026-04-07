@@ -2,10 +2,8 @@ package com.example.backend.utils;
 
 
 import com.example.backend.dao.ArmbandDAO;
-import com.example.backend.dao.UserRepository;
 import com.example.backend.models.Armband;
 import com.example.backend.models.Category;
-import com.example.backend.models.CustomUser;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
@@ -13,17 +11,16 @@ import org.springframework.stereotype.Component;
 @Component
 public class Seeder {
     private ArmbandDAO armbandDAO;
-    private UserRepository userRepository;
 
-    public Seeder(ArmbandDAO armbandDAO, UserRepository userRepository) {
+    public Seeder(ArmbandDAO armbandDAO) {
         this.armbandDAO = armbandDAO;
-        this.userRepository = userRepository;
     }
 
     @EventListener
     public void seed(ContextRefreshedEvent event){
         this.seedArmbands();
     }
+
 
     private void seedArmbands(){
         Category categoryGoud = new Category("Goud");

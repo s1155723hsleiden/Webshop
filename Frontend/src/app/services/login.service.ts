@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface User {
+  id: number;
   email: string;
   firstName: string;
   lastName: string;
@@ -58,18 +59,19 @@ export class LoginService {
 
   // --- API CALLS ---
   getUser(): Observable<User> {
-    const token = this.getToken();
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-    return this.http.get<User>(this.apiUrl, { headers });
+    // The auth interceptor will automatically add the Authorization header
+    // so we don't need to add it manually here
+    console.log('LoginService: getUser() called');
+    return this.http.get<User>(this.apiUrl);
   }
 
-  updateUser(user: User): Observable<User> {
-    const token = this.getToken();
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
+  updateUser(user: User) {
+    const token = localStorage.getItem('token');
+
+    return this.http.put('http://localhost:8080/users/update', user, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
     });
-    return this.http.put<User>(this.apiUrl, user, { headers });
   }
 }

@@ -50,7 +50,7 @@ public class AuthController {
             );
         }
 
-        CustomUser customUser = userDAO.findByEmail(authenticationDTO.email);
+        CustomUser customUser = userDAO.findByEmail(authenticationDTO.email).orElse(null);
 
         if (customUser != null){
             throw new ResponseStatusException(
@@ -59,7 +59,17 @@ public class AuthController {
         }
         String encodedPassword = passwordEncoder.encode(authenticationDTO.password);
 
-        CustomUser registerdCustomUser = new CustomUser(authenticationDTO.email, encodedPassword);
+        // Create user with all available details
+        CustomUser registerdCustomUser = new CustomUser(
+                authenticationDTO.email,
+                encodedPassword,
+                authenticationDTO.firstName,
+                authenticationDTO.lastName,
+                authenticationDTO.address,
+                authenticationDTO.zipCode,
+                authenticationDTO.city,
+                authenticationDTO.country
+        );
         userDAO.save(registerdCustomUser);
         String token = jwtUtil.generateToken(registerdCustomUser.getEmail());
         LoginResponse loginResponse = new LoginResponse(registerdCustomUser.getEmail(), token);
@@ -76,7 +86,8 @@ public class AuthController {
 
             String token = jwtUtil.generateToken(body.email);
 
-            CustomUser customUser = userDAO.findByEmail(body.email);
+            CustomUser customUser = userDAO.findByEmail(body.email)
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
             LoginResponse loginResponse = new LoginResponse(customUser.getEmail(), token);
 
 

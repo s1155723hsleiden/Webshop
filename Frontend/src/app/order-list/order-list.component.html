@@ -1,23 +1,58 @@
 <div class="order-container">
   <h2>Mijn bestellingen</h2>
 
-  @if (orders.length === 0) {
-    <div>
+  @if (isLoading) {
+    <div class="loading">
+      <p>Bestellingen laden...</p>
+    </div>
+  } @else if (errorMessage) {
+    <div class="error">
+      <p>{{ errorMessage }}</p>
+    </div>
+  } @else if (orders.length === 0) {
+    <div class="empty">
       <p>Je hebt nog geen bestellingen geplaatst.</p>
     </div>
-  }
+  } @else {
+    @for (order of orders; track order.id) {
+      <div class="order-card">
+        <div class="order-header">
+          <h3>Bestelling #{{ order.id }}</h3>
+          <span class="order-date">{{ order.orderDate | date: 'dd MMMM yyyy' }}</span>
+          <span class="order-status" [ngClass]="'status-' + order.status.toLowerCase()">{{ order.status }}</span>
+        </div>
 
-  @for (order of orders; track order) {
-    <div class="order-card">
-      <h3>Bestelling #{{ order.id }} – {{ order.orderDate | date: 'short' }}</h3>
-      <p>Totaal: {{ order.totalPrice | currency: 'EUR' }}</p>
-      <ul>
-        @for (item of order.items; track item) {
-          <li>
-            {{ item.quantity }}x {{ item.name }} – {{ item.price | currency: 'EUR' }}
-          </li>
-        }
-      </ul>
-    </div>
+        <div class="user-details">
+          <h4>Bezorgadres</h4>
+          <p><strong>{{ order.user.firstName }} {{ order.user.lastName }}</strong></p>
+          <p>{{ order.user.email }}</p>
+          <p>{{ order.user.address }}</p>
+          <p>{{ order.user.zipCode }} {{ order.user.city }}</p>
+          <p>{{ order.user.country }}</p>
+        </div>
+
+        <div class="items-section">
+          <h4>Bestelde items</h4>
+          <ul>
+            @for (item of order.items; track item.product.id) {
+              <li class="order-item">
+                <img [src]="'assets/images/' + item.product.image" [alt]="item.product.name" class="product-image" />
+                <div class="item-details">
+                  <p><strong>{{ item.amount }}x {{ item.product.name }}</strong></p>
+                  <p class="item-price">€{{ item.product.price }}</p>
+                </div>
+                <div class="item-total">
+                  {{ (item.product.price * item.amount) | currency: 'EUR' }}
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="order-footer">
+          <p><strong>Totaal: {{ order.totalPrice | currency: 'EUR' }}</strong></p>
+        </div>
+      </div>
+    }
   }
 </div>
