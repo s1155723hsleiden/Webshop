@@ -1,0 +1,28 @@
+<div class="profile-container" *ngIf="userData">
+  <div class="profile-card">
+    <h2>Mijn Accountgegevens</h2>
+    <p class="subtitle">Welkom terug, {{ userData.firstName }}!</p>
+
+    <div class="info-grid">
+      <!-- Persoonlijke info -->
+      <div class="info-section">
+        <h3>Persoonlijk</h3>
+        <p><strong>Naam:</strong> {{ userData.firstName }} {{ userData.lastName }}</p>
+        <p><strong>E-mail:</strong> {{ userData.email }}</p>
+      </div>
+
+      <!-- Adres & verzending -->
+      <div class="info-section">
+        <h3>Adres & Verzending</h3>
+        <p><strong>Adres:</strong> {{ userData.address }}</p>
+        <p><strong>Postcode:</strong> {{ userData.zipCode }}</p>
+        <p *ngIf="userData.city"><strong>Stad:</strong> {{ userData.city }}</p>
+        <p *ngIf="userData.country"><strong>Land:</strong> {{ userData.country }}</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="logout-btn" (click)="loginService.logout()">Uitloggen</button>
+    </div>
+  </div>
+</div>
