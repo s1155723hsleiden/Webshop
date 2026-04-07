@@ -1,0 +1,143 @@
+.success-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  min-height: 80vh;
+  background: #f8f9fb;
+}
+
+/* Cards (shared style) */
+.success-card,
+.loading-card,
+.error-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 30px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+/* SUCCESS */
+.success-card {
+  h2 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin: 5px 0;
+    color: #555;
+  }
+}
+
+/* ORDER SUMMARY */
+.order-summary {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f4f6f8;
+  text-align: left;
+
+  h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: #333;
+  }
+
+  p {
+    margin: 2px 0;
+    font-size: 14px;
+  }
+}
+
+/* LIST ITEMS */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+/* PRODUCT IMAGE */
+.product-image {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* TOTAL */
+hr {
+  margin: 20px 0;
+}
+
+strong {
+  font-size: 16px;
+}
+
+/* LOADING */
+.loading-card {
+  p {
+    font-size: 16px;
+    color: #777;
+  }
+}
+
+/* ERROR */
+.error-card {
+  p {
+    color: #c62828;
+    margin-bottom: 20px;
+  }
+}
+
+/* BUTTON */
+.btn-home {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1976d2;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    background: #125aa0;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .success-card,
+  .loading-card,
+  .error-card {
+    padding: 20px;
+  }
+
+  .order-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .product-image {
+    width: 100%;
+    height: auto;
+  }
+}

@@ -62,4 +62,8 @@ export class CartService {
   get cartCount(): number {
     return this.cart.reduce((sum, item) => sum + item.amount, 0);
   }
+
+  clearCart(): void {
+    this.cart = [];
+  }
 }

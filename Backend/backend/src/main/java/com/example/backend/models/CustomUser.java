@@ -6,6 +6,7 @@ import jakarta.persistence.Id;
 
 @Entity(name = "Users")
 public class CustomUser {
+
     @Id
     @GeneratedValue
     private Long id;
@@ -19,30 +20,48 @@ public class CustomUser {
     private String city;
     private String country;
 
-
+    // 🔹 Lege constructor voor Spring Boot / JPA
     public CustomUser() {
-        this.email = this.email;
-        this.password = password;
-        this.firstName = this.firstName;
-        this.lastName = this.lastName;
-        this.zipCode = this.zipCode;
-        this.address = this.address;
-        this.city = this.city;
-        this.country = this.country;
+        // leeg, Spring Boot vult via setters
     }
 
-    public CustomUser(String email , String password){
+    // 🔹 Constructor alleen met email + password (optioneel)
+    public CustomUser(String email, String password) {
         this.email = email;
         this.password = password;
     }
 
+    // 🔹 Volledige constructor voor registratie
+    public CustomUser(String email, String password,
+                      String firstName, String lastName,
+                      String address, String zipCode,
+                      String city, String country) {
+        this.email = email;
+        this.password = password;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.address = address;
+        this.zipCode = zipCode;
+        this.city = city;
+        this.country = country;
+    }
+
+    // 🔹 Getters en setters
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getEmail() {
         return email;
     }
 
-    public void setEmail(String username) {
-        this.email = username;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getPassword() {
@@ -51,14 +70,6 @@ public class CustomUser {
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getId() {
-        return id;
     }
 
     public String getFirstName() {

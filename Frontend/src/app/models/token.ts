@@ -1,4 +1,10 @@
-export interface Token{
+export interface Token {
+  token: string;
   email: string;
-  token: string
+  firstName: string;
+  lastName: string;
+  address: string;
+  zipCode: string;
+  city: string;
+  country: string;
 }

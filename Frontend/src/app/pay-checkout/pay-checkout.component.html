@@ -1,2 +1,64 @@
-<h2>Bedankt voor je bestelling!</h2>
-<p>We gaan meteen aan de slag om je armbanden te versturen 🎁</p>
+<div class="success-container">
+  @if (isLoading) {
+    <div class="loading-card">
+      <p>Je bestelling wordt verwerkt...</p>
+    </div>
+  } @else if (order) {
+    <div class="success-card">
+      <h2>Bedankt voor je bestelling</h2>
+      <p>We gaan meteen aan de slag voor je </p>
+
+      @if (user) {
+        <div class="order-summary">
+          <div class="who-placed">
+            <h3>Geplaatst door:</h3>
+            @if (user.firstName || user.lastName) {
+              <p><strong>{{ user.firstName }} {{ user.lastName }}</strong></p>
+            }
+            <p>{{ user.email }}</p>
+          </div>
+        </div>
+      } @else if (order.firstName !== 'Gast' && order.firstName) {
+        <div class="order-summary">
+          <div class="who-placed">
+            <h3>Geplaatst door:</h3>
+            <p><strong>{{ order.firstName }} {{ order.lastName }}</strong></p>
+          </div>
+        </div>
+      }
+
+      <div class="order-summary">
+        <div class="address-details">
+          <h3>Bezorgadres:</h3>
+          <p><strong>{{ order.firstName }} {{ order.lastName }}</strong></p>
+          <p>{{ order.address }}</p>
+          <p>{{ order.zipCode }} {{ order.city }}</p>
+        </div>
+      </div>
+
+      <h3>Bestelde items:</h3>
+      <ul>
+        @for (item of order.items; track item.product.id) {
+          <li class="order-item">
+            <img
+              [src]="'assets/images/' + item.product.image"
+              [alt]="item.product.name"
+              class="product-image"
+            />
+
+            {{ item.amount }}x {{ item.product.name }} -
+            {{ (item.product.price * item.amount) | currency:'EUR' }}
+          </li>
+        }
+      </ul>
+
+      <hr>
+      <p><strong>Totaal betaald: {{ order.totalPrice | currency:'EUR' }}</strong></p>
+    </div>
+  } @else {
+    <div class="error-card">
+      <p>Oeps! We kunnen je bestelgegevens niet vinden.</p>
+      <button routerLink="/" class="btn-home">Ga naar de shop</button>
+    </div>
+  }
+</div>

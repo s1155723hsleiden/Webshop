@@ -3,7 +3,7 @@ import { ArmbandListComponent } from './armband-list/armband-list.component';
 import { CartComponent } from './cart/cart.component';
 import { LoginComponent } from './auth/login/login';
 import { RegisterComponent} from './auth/register/register';
-import {PayCheckoutComponent} from './pay-checkout/pay-checkout.component';
+import { PayCheckoutComponent} from './pay-checkout/pay-checkout.component';
 import {OrderListComponent} from './order-list/order-list.component';
 import {HomeComponent} from './home/home.component';
 import {ProfileComponent} from './profile/profile';

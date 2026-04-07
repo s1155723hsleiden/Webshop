@@ -7,7 +7,7 @@
     </div>
   }
 
-  @for (item of cart.cart; track item) {
+  @for (item of cart.cart; track item.product.id) {
     <div class="cart-item">
       <div class="item-details">
         <img [src]="'assets/images/' + item.product.image" [alt]="item.product.name" class="item-image" />
@@ -25,16 +25,16 @@
           [(ngModel)]="item.amount"
           (ngModelChange)="setCartAmount(item, $event)"
           min="1"
-          />
-        </div>
-        <button (click)="cart.removeFromCart(item.product.id)">Verwijder</button>
+        />
       </div>
-    }
-
-    <div class="cart-summary">
-      <h3>Totale prijs: {{ cart.totalPrice | currency: "EUR" }}</h3>
-      <button [routerLink]="['/checkout']" [disabled]="cart.cart.length === 0">
-        Plaats bestelling
-      </button>
+      <button (click)="cart.removeFromCart(item.product.id)">Verwijder</button>
     </div>
+  }
+
+  <div class="cart-summary">
+    <h3>Totale prijs: {{ cart.totalPrice | currency: "EUR" }}</h3>
+    <button (click)="bestellingPlaatsen()" [disabled]="cart.cart.length === 0">
+      Plaats bestelling
+    </button>
   </div>
+</div>
