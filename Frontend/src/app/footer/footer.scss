@@ -1,0 +1,67 @@
+.footer {
+  background-color: #ffffff; /* Wit zoals gevraagd */
+  color: #333; /* Donkere tekst voor leesbaarheid op wit */
+  padding: 50px 0 20px 0;
+  border-top: 3px solid #e88dbb; /* Accentlijn bovenaan de footer */
+  margin-top: auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer-section {
+  flex: 1;
+  margin-bottom: 30px;
+  min-width: 250px;
+}
+
+/* Accentkleur voor de titels */
+.footer-section h3, .footer-section h4 {
+  color: #e88dbb;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-section p {
+  line-height: 1.6;
+  color: #666;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section a {
+  color: #555;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* Hover effect met de accentkleur */
+.footer-section a:hover {
+  color: #e88dbb;
+  padding-left: 5px; /* Subtiele animatie bij hover */
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 20px;
+  margin-top: 30px;
+  color: #999;
+  font-size: 0.85rem;
+}

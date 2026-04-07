@@ -48,7 +48,7 @@ $shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
       transition: all 0.2s ease;
 
       &:hover {
-        color: $primary;
+        color: #e88dbb;
       }
     }
 
@@ -184,6 +184,8 @@ $shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     }
   }
 }
+
+
 
 // Animaties
 @keyframes slideIn {

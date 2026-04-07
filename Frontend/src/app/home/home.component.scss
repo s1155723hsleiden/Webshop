@@ -52,7 +52,7 @@
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: #3498db;
+    color: #e88dbb;
     margin: 0 0 5px 0;
     font-weight: 700;
   }
@@ -93,7 +93,7 @@
 
 /* De primaire Koop-knop */
 .buy-btn {
-  background: #3498db;
+  background: #e88dbb;
   color: white;
   border: none;
   padding: 14px 28px;
@@ -103,7 +103,7 @@
   transition: background 0.2s, transform 0.2s;
 
   &:hover {
-    background: #2980b9;
+    background: #e88dbb;
     transform: translateY(-2px);
   }
 
@@ -128,7 +128,7 @@
 
   &:hover {
     background: white;
-    border-color: #3498db;
-    color: #3498db;
+    border-color: #e88dbb;
+    color: #e88dbb;
   }
 }

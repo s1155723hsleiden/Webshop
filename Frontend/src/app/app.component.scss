@@ -1,0 +1,16 @@
+/* app.component.css */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Dit zorgt dat de pagina ALTIJD minimaal het hele scherm vult */
+}
+
+/* Zorg dat de plek waar je content (router-outlet) staat alle ruimte inneemt */
+main, .content-wrapper {
+  flex: 1 0 auto;
+}
+
+/* De footer blijft nu altijd onderaan staan */
+footer {
+  flex-shrink: 0;
+}
