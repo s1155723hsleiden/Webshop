@@ -134,20 +134,24 @@ $shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
       border-radius: $radius;
       box-shadow: $shadow;
       border: 1px solid rgba(0, 0, 0, 0.04);
-      padding: 10px 0;
-      margin-top: 12px;
       overflow: hidden;
       animation: slideIn 0.25s ease-out;
+      margin-top: 0; // Verander 12px naar 0 om de kloof te verkleinen
+      padding-top: 10px; // Gebruik padding voor de optische ruimte
 
-      // De onzichtbare brug voor hover-stabiliteit
+      // De onzichtbare brug: zorgt dat de muis 'verbonden' blijft
       &::before {
         content: '';
         position: absolute;
-        top: -15px;
+        top: -20px; // Maak dit ruim genoeg
         left: 0;
         right: 0;
-        height: 15px;
+        height: 20px;
+        background: transparent; // Onzichtbaar maar vangt de muis op
+        z-index: -1;
       }
+
+
 
       hr {
         border: 0;

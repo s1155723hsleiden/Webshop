@@ -4,53 +4,41 @@
   </div>
 
   <div id="links">
-    <a routerLink="/home" class="link">Home</a>
-    <a routerLink="/armbanden" class="link">Armbanden</a>
-    <a routerLink="/cart" class="link cart-link">
+    <a routerLink="/home" class="link">{{ 'NAV.HOME' | translate }}</a>
+    <a routerLink="/armbanden" class="link">{{ 'NAV.PRODUCTS' | translate }}</a>
 
+    <a routerLink="/cart" class="link cart-link">
       <span class="cart-icon">🛒</span>
       @if (cart.cartCount > 0) {
-        <span class="cart-badge">
-      {{ cart.cartCount }}
-    </span>
+        <span class="cart-badge">{{ cart.cartCount }}</span>
       }
-
     </a>
 
     <span class="divider">|</span>
 
     <div class="dropdown" (mouseenter)="openDropdown()" (mouseleave)="closeDropdown()">
-
-      <div class="link account-btn" [class.active]="isDropdownOpen">
-        <div class="avatar-circle">
-          <span class="icon">👤</span>
-        </div>
+      <div class="link account-btn">
+        <div class="avatar-circle"><span class="icon">👤</span></div>
         <span class="arrow">▼</span>
       </div>
 
       @if (isDropdownOpen) {
         <div class="dropdown-menu">
+          <button (click)="switchLanguage('nl')" class="dropdown-item">🇳🇱 Nederlands</button>
+          <button (click)="switchLanguage('en')" class="dropdown-item">🇬🇧 English</button>
+          <hr>
 
           @if (this.loginService.isLoggedIn) {
-            <a [routerLink]="['/profile']" class="dropdown-item">
-              <span class="icon"></span> Mijn account
-            </a>
-            <a routerLink="/orders" class="dropdown-item">
-              <span class="icon"></span> Mijn Bestellingen
-            </a>
-            <hr>
-            <button (click)="logout()" class="dropdown-item logout">
-              <span class="icon"></span> Uitloggen
-            </button>
-          } @else {
-            <a routerLink="/login" class="dropdown-item">
-              <span class="icon"></span> Inloggen
-            </a>
-            <a routerLink="/register" class="dropdown-item">
-              <span class="icon"></span> Registreren
-            </a>
-          }
+            <a routerLink="/profile" class="dropdown-item">{{ 'ACCOUNT.PROFILE' | translate }}</a>
 
+            <a routerLink="/orders" class="dropdown-item">{{ 'ACCOUNT.ORDERS' | translate }}</a>
+
+            <hr>
+            <button (click)="logout()" class="dropdown-item logout">{{ 'ACCOUNT.LOGOUT' | translate }}</button>
+          } @else {
+            <a routerLink="/login" class="dropdown-item">{{ 'ACCOUNT.LOGIN' | translate }}</a>
+            <a routerLink="/register" class="dropdown-item">{{ 'ACCOUNT.REGISTER' | translate }}</a>
+          }
         </div>
       }
     </div>

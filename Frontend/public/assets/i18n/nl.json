@@ -1,0 +1,13 @@
+{
+  "NAV": {
+    "HOME": "Home",
+    "PRODUCTS": "Armbanden"
+  },
+  "ACCOUNT": {
+    "PROFILE": "Mijn account",
+    "ORDERS": "Mijn Bestellingen",
+    "LOGOUT": "Uitloggen",
+    "LOGIN": "Inloggen",
+    "REGISTER": "Registreren"
+  }
+}

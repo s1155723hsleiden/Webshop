@@ -1,0 +1,13 @@
+{
+  "NAV": {
+    "HOME": "Home",
+    "PRODUCTS": "Bracelets"
+  },
+  "ACCOUNT": {
+    "PROFILE": "My Account",
+    "ORDERS": "My Orders",
+    "LOGOUT": "Logout",
+    "LOGIN": "Login",
+    "REGISTER": "Register"
+  }
+}
